@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <!-- =========================
+       META TAGS
+  ========================== -->
+
+  <meta charset="UTF-8" />
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  />
+
+  <title>
+    Suraj Kumar | Cinematic Portfolio
+  </title>
+
+  <meta
+    name="description"
+    content="Cinematic futuristic responsive portfolio website using advanced CSS3, animations, Grid, Flexbox, glassmorphism, and dark mode."
+  />
+
+  <!-- =========================
+       GOOGLE FONT
+  ========================== -->
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- =========================
+       CSS
+  ========================== -->
+
+  <style>
+
+    /* =========================
+       ROOT VARIABLES
+    ========================== */
+
+    :root{
+
+      --bg:#050816;
+      --bg2:#0b1026;
+      --primary:#6c63ff;
+      --secondary:#00d4ff;
+      --text:#ffffff;
+      --card:rgba(255,255,255,0.08);
+      --border:rgba(255,255,255,0.15);
+
+      --shadow:
+      0 10px 30px rgba(0,0,0,0.3);
+
+    }
+
+    /* =========================
+       RESET
+    ========================== */
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    html{
+      scroll-behavior:smooth;
+    }
+
+    body{
+
+      font-family:'Poppins',sans-serif;
+
+      background:
+      radial-gradient(circle at top left,#1a1f4d 0%,transparent 30%),
+      radial-gradient(circle at bottom right,#001d3d 0%,transparent 30%),
+      var(--bg);
+
+      color:var(--text);
+
+      overflow-x:hidden;
+
+    }
+
+    img{
+      width:100%;
+      display:block;
+    }
+
+    a{
+      text-decoration:none;
+    }
+
+    ul{
+      list-style:none;
+    }
+
+    /* =========================
+       BACKGROUND GLOW
+    ========================== */
+
+    .glow{
+
+      position:fixed;
+      width:500px;
+      height:500px;
+
+      background:var(--primary);
+
+      filter:blur(180px);
+
+      opacity:0.15;
+
+      z-index:-1;
+
+      animation:floatGlow 8s ease-in-out infinite;
+
+    }
+
+    .glow.one{
+      top:-100px;
+      left:-100px;
+    }
+
+    .glow.two{
+      bottom:-150px;
+      right:-100px;
+      background:var(--secondary);
+    }
+
+    @keyframes floatGlow{
+
+      0%{
+        transform:translateY(0px);
+      }
+
+      50%{
+        transform:translateY(40px);
+      }
+
+      100%{
+        transform:translateY(0px);
+      }
+
+    }
+
+    /* =========================
+       CONTAINER
+    ========================== */
+
+    .container{
+
+      width:90%;
+      max-width:1300px;
+      margin:auto;
+
+    }
+
+    /* =========================
+       HEADER
+    ========================== */
+
+    header{
+
+      position:fixed;
+      width:100%;
+      top:0;
+      z-index:999;
+
+      backdrop-filter:blur(14px);
+
+      background:rgba(5,8,22,0.55);
+
+      border-bottom:1px solid rgba(255,255,255,0.08);
+
+    }
+
+    .navbar{
+
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+
+      padding:22px 0;
+
+    }
+
+    .logo{
+
+      font-size:1.8rem;
+      font-weight:700;
+
+      background:linear-gradient(
+      to right,
+      var(--secondary),
+      var(--primary)
+      );
+
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+
+    }
+
+    .nav-links{
+
+      display:flex;
+      gap:35px;
+
+    }
+
+    .nav-links a{
+
+      color:white;
+      font-weight:500;
+      position:relative;
+
+    }
+
+    .nav-links a::after{
+
+      content:"";
+
+      position:absolute;
+
+      left:0;
+      bottom:-8px;
+
+      width:0%;
+      height:2px;
+
+      background:var(--secondary);
+
+      transition:0.4s;
+
+    }
+
+    .nav-links a:hover::after{
+
+      width:100%;
+
+    }
+
+    /* =========================
+       HERO SECTION
+    ========================== */
+
+    .hero{
+
+      min-height:100vh;
+
+      display:grid;
+      align-items:center;
+
+      padding-top:120px;
+
+    }
+
+    .hero-grid{
+
+      display:grid;
+      grid-template-columns:1fr;
+      gap:60px;
+      align-items:center;
+
+    }
+
+    .hero-text h1{
+
+      font-size:4rem;
+      line-height:1.1;
+      margin-bottom:20px;
+
+      animation:fadeUp 1s ease;
+
+    }
+
+    .hero-text span{
+
+      background:linear-gradient(
+      to right,
+      var(--secondary),
+      var(--primary)
+      );
+
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+
+    }
+
+    .hero-text p{
+
+      max-width:650px;
+
+      color:#d1d5db;
+
+      margin-bottom:35px;
+
+      font-size:1.05rem;
+
+      animation:fadeUp 1.2s ease;
+
+    }
+
+    .hero-buttons{
+
+      display:flex;
+      gap:20px;
+      flex-wrap:wrap;
+
+      animation:fadeUp 1.4s ease;
+
+    }
+
+    .btn{
+
+      padding:15px 32px;
+
+      border-radius:12px;
+
+      font-weight:600;
+
+      transition:0.4s;
+
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+
+    }
+
+    .primary-btn{
+
+      background:linear-gradient(
+      135deg,
+      var(--primary),
+      var(--secondary)
+      );
+
+      color:white;
+
+      box-shadow:
+      0 10px 25px rgba(108,99,255,0.4);
+
+    }
+
+    .secondary-btn{
+
+      border:1px solid rgba(255,255,255,0.2);
+
+      color:white;
+
+      backdrop-filter:blur(10px);
+
+    }
+
+    .btn:hover{
+
+      transform:
+      translateY(-5px)
+      scale(1.02);
+
+    }
+
+    /* =========================
+       HERO IMAGE
+    ========================== */
+
+    .hero-image{
+
+      display:flex;
+      justify-content:center;
+
+      position:relative;
+
+    }
+
+    .hero-image img{
+
+      width:360px;
+      height:360px;
+
+      object-fit:cover;
+
+      border-radius:30px;
+
+      border:2px solid rgba(255,255,255,0.15);
+
+      box-shadow:var(--shadow);
+
+      animation:floatImage 5s ease-in-out infinite;
+
+    }
+
+    @keyframes floatImage{
+
+      0%{
+        transform:translateY(0px);
+      }
+
+      50%{
+        transform:translateY(-20px);
+      }
+
+      100%{
+        transform:translateY(0px);
+      }
+
+    }
+
+    /* =========================
+       SECTION TITLE
+    ========================== */
+
+    .section-title{
+
+      text-align:center;
+      margin-bottom:70px;
+
+    }
+
+    .section-title h2{
+
+      font-size:3rem;
+      margin-bottom:15px;
+
+    }
+
+    .section-title p{
+
+      color:#cbd5e1;
+
+    }
+
+    /* =========================
+       GLASS CARDS
+    ========================== */
+
+    .glass-card{
+
+      background:var(--card);
+
+      border:1px solid var(--border);
+
+      backdrop-filter:blur(16px);
+
+      border-radius:25px;
+
+      padding:35px;
+
+      box-shadow:var(--shadow);
+
+      transition:0.4s;
+
+    }
+
+    .glass-card:hover{
+
+      transform:
+      translateY(-10px);
+
+      border-color:rgba(255,255,255,0.35);
+
+    }
+
+    /* =========================
+       ABOUT SECTION
+    ========================== */
+
+    .about{
+
+      padding:120px 0;
+
+    }
+
+    .about-grid{
+
+      display:grid;
+      grid-template-columns:1fr;
+      gap:30px;
+
+    }
+
+    /* =========================
+       PROJECTS
+    ========================== */
+
+    .projects{
+
+      padding:120px 0;
+
+    }
+
+    .project-grid{
+
+      display:grid;
+      grid-template-columns:1fr;
+      gap:30px;
+
+    }
+
+    .project-card{
+
+      overflow:hidden;
+
+      position:relative;
+
+    }
+
+    .project-card img{
+
+      height:250px;
+      object-fit:cover;
+
+      border-radius:18px;
+
+      margin-bottom:20px;
+
+    }
+
+    /* =========================
+       SKILLS
+    ========================== */
+
+    .skills{
+
+      padding:120px 0;
+
+    }
+
+    .skills-grid{
+
+      display:grid;
+      grid-template-columns:
+      repeat(auto-fit,minmax(180px,1fr));
+
+      gap:25px;
+
+    }
+
+    .skill{
+
+      text-align:center;
+      font-weight:600;
+
+      padding:30px;
+
+    }
+
+    /* =========================
+       CONTACT
+    ========================== */
+
+    .contact{
+
+      padding:120px 0;
+
+    }
+
+    form{
+
+      max-width:750px;
+      margin:auto;
+
+      display:flex;
+      flex-direction:column;
+      gap:25px;
+
+    }
+
+    input,
+    textarea{
+
+      width:100%;
+
+      padding:18px;
+
+      border-radius:15px;
+
+      border:1px solid rgba(255,255,255,0.15);
+
+      background:rgba(255,255,255,0.05);
+
+      color:white;
+
+      font-size:1rem;
+
+      backdrop-filter:blur(10px);
+
+    }
+
+    input:focus,
+    textarea:focus{
+
+      outline:none;
+
+      border-color:var(--secondary);
+
+      box-shadow:
+      0 0 20px rgba(0,212,255,0.3);
+
+    }
+
+    textarea{
+      resize:none;
+    }
+
+    /* =========================
+       FOOTER
+    ========================== */
+
+    footer{
+
+      padding:50px 0;
+
+      text-align:center;
+
+      border-top:
+      1px solid rgba(255,255,255,0.1);
+
+      color:#cbd5e1;
+
+    }
+
+    /* =========================
+       ANIMATIONS
+    ========================== */
+
+    @keyframes fadeUp{
+
+      from{
+
+        opacity:0;
+        transform:translateY(40px);
+
+      }
+
+      to{
+
+        opacity:1;
+        transform:translateY(0);
+
+      }
+
+    }
+
+    /* =========================
+       TABLET
+    ========================== */
+
+    @media(min-width:768px){
+
+      .hero-grid{
+
+        grid-template-columns:1.1fr 1fr;
+
+      }
+
+      .about-grid{
+
+        grid-template-columns:1fr 1fr;
+
+      }
+
+      .project-grid{
+
+        grid-template-columns:
+        repeat(2,1fr);
+
+      }
+
+    }
+
+    /* =========================
+       DESKTOP
+    ========================== */
+
+    @media(min-width:1100px){
+
+      .project-grid{
+
+        grid-template-columns:
+        repeat(3,1fr);
+
+      }
+
+      .hero-text h1{
+
+        font-size:5rem;
+
+      }
+
+    }
+
+    /* =========================
+       MOBILE
+    ========================== */
+
+    @media(max-width:700px){
+
+      .nav-links{
+
+        gap:15px;
+        font-size:0.9rem;
+
+      }
+
+      .hero-text h1{
+
+        font-size:2.8rem;
+
+      }
+
+      .hero-image img{
+
+        width:280px;
+        height:280px;
+
+      }
+
+      .section-title h2{
+
+        font-size:2.2rem;
+
+      }
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <!-- GLOW EFFECTS -->
+
+  <div class="glow one"></div>
+  <div class="glow two"></div>
+
+  <!-- =========================
+       HEADER
+  ========================== -->
+
+  <header>
+
+    <div class="container navbar">
+
+      <div class="logo">
+        Suraj Kumar
+      </div>
+
+      <nav aria-label="Main Navigation">
+
+        <ul class="nav-links">
+
+          <li>
+            <a href="#home">Home</a>
+          </li>
+
+          <li>
+            <a href="#about">About</a>
+          </li>
+
+          <li>
+            <a href="#projects">Projects</a>
+          </li>
+
+          <li>
+            <a href="#skills">Skills</a>
+          </li>
+
+          <li>
+            <a href="#contact">Contact</a>
+          </li>
+
+        </ul>
+
+      </nav>
+
+    </div>
+
+  </header>
+
+  <!-- =========================
+       MAIN CONTENT
+  ========================== -->
+
+  <main>
+
+    <!-- HERO -->
+
+    <section class="hero" id="home">
+
+      <div class="container hero-grid">
+
+        <div class="hero-text">
+
+          <h1>
+
+            Crafting
+            <span>Cinematic</span>
+            Digital Experiences
+
+          </h1>
+
+          <p>
+
+            I design futuristic, responsive,
+            and immersive web applications
+            with modern UI/UX principles,
+            smooth animations,
+            and accessibility-first architecture.
+
+          </p>
+
+          <div class="hero-buttons">
+
+            <a href="#projects" class="btn primary-btn">
+              View Projects
+            </a>
+
+            <a href="#contact" class="btn secondary-btn">
+              Contact Me
+            </a>
+
+          </div>
+
+        </div>
+
+        <div class="hero-image">
+
+          <img
+            src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=1000"
+            alt="Portfolio profile"
+          />
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ABOUT -->
+
+    <section class="about" id="about">
+
+      <div class="container">
+
+        <div class="section-title">
+
+          <h2>About Me</h2>
+
+          <p>
+            Full Stack Developer & Creative Designer
+          </p>
+
+        </div>
+
+        <div class="about-grid">
+
+          <div class="glass-card">
+
+            <h3>Frontend Engineering</h3>
+
+            <br>
+
+            <p>
+
+              Creating immersive interfaces
+              with modern CSS3,
+              cinematic transitions,
+              Grid systems,
+              and responsive experiences.
+
+            </p>
+
+          </div>
+
+          <div class="glass-card">
+
+            <h3>Backend Systems</h3>
+
+            <br>
+
+            <p>
+
+              Developing scalable backend APIs,
+              AI integrations,
+              cloud systems,
+              and performance-focused applications.
+
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- PROJECTS -->
+
+    <section class="projects" id="projects">
+
+      <div class="container">
+
+        <div class="section-title">
+
+          <h2>Featured Projects</h2>
+
+          <p>
+            Innovative digital products
+          </p>
+
+        </div>
+
+        <div class="project-grid">
+
+          <div class="glass-card project-card">
+
+            <img
+              src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1200"
+              alt="AI project"
+            />
+
+            <h3>AI Resume Analyzer</h3>
+
+            <br>
+
+            <p>
+
+              Advanced ATS system with OCR,
+              AI integration,
+              PDF analysis,
+              and accessibility optimization.
+
+            </p>
+
+          </div>
+
+          <div class="glass-card project-card">
+
+            <img
+              src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?q=80&w=1200"
+              alt="Medical platform"
+            />
+
+            <h3>MediBook Platform</h3>
+
+            <br>
+
+            <p>
+
+              Responsive medical booking system
+              with real-time appointment management.
+
+            </p>
+
+          </div>
+
+          <div class="glass-card project-card">
+
+            <img
+              src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1200"
+              alt="Portfolio website"
+            />
+
+            <h3>Modern Portfolio</h3>
+
+            <br>
+
+            <p>
+
+              Cinematic responsive portfolio
+              using advanced CSS animations
+              and glassmorphism design.
+
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- SKILLS -->
+
+    <section class="skills" id="skills">
+
+      <div class="container">
+
+        <div class="section-title">
+
+          <h2>Skills</h2>
+
+        </div>
+
+        <div class="skills-grid">
+
+          <div class="glass-card skill">HTML5</div>
+
+          <div class="glass-card skill">CSS3</div>
+
+          <div class="glass-card skill">JavaScript</div>
+
+          <div class="glass-card skill">React</div>
+
+          <div class="glass-card skill">Node.js</div>
+
+          <div class="glass-card skill">UI/UX</div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- CONTACT -->
+
+    <section class="contact" id="contact">
+
+      <div class="container">
+
+        <div class="section-title">
+
+          <h2>Contact Me</h2>
+
+          <p>
+            Let's build something amazing
+          </p>
+
+        </div>
+
+        <form>
+
+          <input
+            type="text"
+            placeholder="Your Name"
+            required
+          />
+
+          <input
+            type="email"
+            placeholder="Your Email"
+            required
+          />
+
+          <textarea
+            rows="6"
+            placeholder="Your Message"
+            required
+          ></textarea>
+
+          <button
+            type="submit"
+            class="btn primary-btn"
+          >
+            Send Message
+          </button>
+
+        </form>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- =========================
+       FOOTER
+  ========================== -->
+
+  <footer>
+
+    <div class="container">
+
+      <p>
+
+        © 2026 Suraj Kumar.
+        Designed with love.
+
+      </p>
+
+    </div>
+
+  </footer>
+
+</body>
+
+</html>
